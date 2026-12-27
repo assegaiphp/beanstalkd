@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d267d43af9ace1a309dbf117edc869f9",
+    "content-hash": "0323ee8dd83380b6a6aca85bc569a968",
     "packages": [
         {
             "name": "assegaiphp/attributes",
@@ -52,21 +52,21 @@
         },
         {
             "name": "assegaiphp/common",
-            "version": "0.10.1",
+            "version": "0.11.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/assegaiphp/common.git",
-                "reference": "019288568ba76b10def9fa9c58aaa07f4bc74f39"
+                "reference": "170ed61652c85d56c08ed1789b3213352e080b8d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/assegaiphp/common/zipball/019288568ba76b10def9fa9c58aaa07f4bc74f39",
-                "reference": "019288568ba76b10def9fa9c58aaa07f4bc74f39",
+                "url": "https://api.github.com/repos/assegaiphp/common/zipball/170ed61652c85d56c08ed1789b3213352e080b8d",
+                "reference": "170ed61652c85d56c08ed1789b3213352e080b8d",
                 "shasum": ""
             },
             "require": {
                 "assegaiphp/attributes": "^1.0",
-                "guzzlehttp/guzzle": "^7.5",
+                "guzzlehttp/guzzle": "^7.19.1",
                 "php": ">=8.4",
                 "psr/log": "^3.0",
                 "symfony/console": "^8.0"
@@ -87,15 +87,15 @@
             "authors": [
                 {
                     "name": "Andrew Masiye",
-                    "email": "andrew.masiye@assegaihphp.com"
+                    "email": "andrew.masiye@assegaiphp.com"
                 }
             ],
-            "description": "The assegai/common package is a collection of commonly used utility classes and functions for AssegaiPHP projects. This package provides a set of tools that are designed to make it easier for developers to perform common tasks such as working with arrays, strings, and paths. The package also includes classes for handling errors and logging, as well as a simple yet powerful configuration management system. The package is designed to be lightweight, with minimal dependencies, and is fully compatible with any AssegaiPHP based project. Whether you're building a small web application or a large enterprise system, assegai/common provides the essential building blocks you need to get started quickly and easily.",
+            "description": "Shared HTTP, logging, path, exception, and queue primitives for AssegaiPHP packages.",
             "support": {
                 "issues": "https://github.com/assegaiphp/common/issues",
-                "source": "https://github.com/assegaiphp/common/tree/0.10.1"
+                "source": "https://github.com/assegaiphp/common/tree/0.11.4"
             },
-            "time": "2026-08-26T08:11:37+00:00"
+            "time": "2026-12-27T21:24:36+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",

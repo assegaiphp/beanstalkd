@@ -24,10 +24,10 @@ For commit and pull request conventions in this repo, see:
 
 ## Installation
 
-The `1.2` adapter line supports AssegaiPHP Common `0.10.1` and `0.11`. Install it with Composer:
+Beanstalkd 1.2.1 requires AssegaiPHP Common 0.11.4 or a later 0.11 patch. Install it with Composer:
 
 ```bash
-$ composer require "assegaiphp/beanstalkd:~1.2.0" --with-all-dependencies
+$ composer require "assegaiphp/beanstalkd:~1.2.1" --with-all-dependencies
 ```
 
 Inside an Assegai workspace, Console `0.11.1` or later can install and configure it:
@@ -40,7 +40,8 @@ $ assegai add beanstalkd
 
 | Beanstalkd package | AssegaiPHP Common |
 | --- | --- |
-| `1.2.x` | `^0.10.1 \|\| ~0.11.0` |
+| `1.2.1` | `~0.11.4` |
+| `1.2.0` | `^0.10.1 \|\| ~0.11.0` |
 | `1.1.2` | `^0.10.1` |
 | `1.1.1` | `^0.10.1` |
 | `1.1.0` | `^0.10.0` |
@@ -48,7 +49,7 @@ $ assegai add beanstalkd
 
 Upgrade this package and its coordinated first-party dependencies together when moving between AssegaiPHP release lines.
 
-Adapter `1.2` accepts Common `^0.10.1 || ~0.11.0`. Applications may retain their supported Common `0.10` requirements. For a framework `0.11` migration, the recommended stack uses Core `~0.11.1` and Console `~0.11.1`. See the [1.2.1 upgrade notes](docs/releases/1.2.1.md).
+Adapter `1.2.1` requires Common `~0.11.4` so consumer dependency resolution selects the patched HTTP dependency line. Common 0.10 and Common 0.11.0–0.11.3 are no longer supported. See the [1.2.1 upgrade notes](docs/releases/1.2.1.md).
 
 ## Configuration
 
