@@ -83,18 +83,18 @@ class BeanstalkQueue implements QueueInterface
   public function add(object $job, object|array|null $options = null): void
   {
     try {
-      $priority = (int) $this->option($options, 'priority', PheanstalkPublisherInterface::DEFAULT_PRIORITY);
-      $delay = (int) $this->option($options, 'delay', 30);
-      $timeToRelease = (int) $this->option($options, 'time_to_release', 60);
+      $priority = (int) $this->getOption($options, 'priority', PheanstalkPublisherInterface::DEFAULT_PRIORITY);
+      $delay = (int) $this->getOption($options, 'delay', 30);
+      $timeToRelease = (int) $this->getOption($options, 'time_to_release', 60);
 
-      $this->connection()->put(
+      $this->getConnection()->put(
         data: $this->jobCodec->encode($job),
         priority: $priority,
         delay: $delay,
         timeToRelease: $timeToRelease
       );
     } catch (Throwable $throwable) {
-      throw $this->queueException('Failed to add Beanstalkd job.', $throwable);
+      throw $this->createQueueException('Failed to add Beanstalkd job.', $throwable);
     }
   }
 
@@ -110,7 +110,7 @@ class BeanstalkQueue implements QueueInterface
     $connection = null;
 
     try {
-      $connection = $this->connection();
+      $connection = $this->getConnection();
       $watchedTubeCount = $connection->watch($this->tubeName);
 
       if ($this->name !== 'default' && $watchedTubeCount > 1) {
@@ -137,13 +137,13 @@ class BeanstalkQueue implements QueueInterface
       return new BeanstalkQueueProcessResult(data: $data, job: $job);
     } catch (Throwable $throwable) {
       $this->logger->error("Failed to process job: " . $throwable->getMessage());
-      $errors = [$this->queueException('Queue processing failed.', $throwable)];
+      $errors = [$this->createQueueException('Queue processing failed.', $throwable)];
 
       if ($connection !== null && $reservedJob !== null && !$callbackSucceeded) {
         try {
           $connection->release($reservedJob, $this->retryPriority, $this->retryDelay);
         } catch (Throwable $settlementError) {
-          $errors[] = $this->queueException('Failed to release Beanstalkd job.', $settlementError);
+          $errors[] = $this->createQueueException('Failed to release Beanstalkd job.', $settlementError);
         }
       }
 
@@ -169,9 +169,9 @@ class BeanstalkQueue implements QueueInterface
   public function getTotalJobs(): int
   {
     try {
-      return $this->connection()->statsTube($this->tubeName)->currentJobsReady;
+      return $this->getConnection()->statsTube($this->tubeName)->currentJobsReady;
     } catch (Throwable $throwable) {
-      throw $this->queueException('Failed to get total jobs.', $throwable);
+      throw $this->createQueueException('Failed to get total jobs.', $throwable);
     }
   }
 
@@ -221,6 +221,17 @@ class BeanstalkQueue implements QueueInterface
    * @return PheanstalkManagerInterface&PheanstalkPublisherInterface&PheanstalkSubscriberInterface
    * @throws QueueException
    */
+  protected function getConnection(): PheanstalkManagerInterface&PheanstalkPublisherInterface&PheanstalkSubscriberInterface
+  {
+    // Preserve existing subclass overrides during the deprecation period.
+    return $this->connection();
+  }
+
+  /**
+   * @deprecated 1.2.1 Use getConnection(); scheduled for removal in 1.4.0.
+   * @return PheanstalkManagerInterface&PheanstalkPublisherInterface&PheanstalkSubscriberInterface
+   * @throws QueueException
+   */
   protected function connection(): PheanstalkManagerInterface&PheanstalkPublisherInterface&PheanstalkSubscriberInterface
   {
     if ($this->connection !== null) {
@@ -233,7 +244,7 @@ class BeanstalkQueue implements QueueInterface
 
       return $this->connection = $connection;
     } catch (Throwable $throwable) {
-      throw $this->queueException('Failed to connect to Beanstalkd.', $throwable);
+      throw $this->createQueueException('Failed to connect to Beanstalkd.', $throwable);
     }
   }
 
@@ -248,7 +259,7 @@ class BeanstalkQueue implements QueueInterface
     );
   }
 
-  private function option(object|array|null $options, string $name, mixed $default): mixed
+  private function getOption(object|array|null $options, string $name, mixed $default): mixed
   {
     if (is_array($options)) {
       return $options[$name] ?? $default;
@@ -257,7 +268,7 @@ class BeanstalkQueue implements QueueInterface
     return $options?->{$name} ?? $default;
   }
 
-  private function queueException(string $message, Throwable $throwable): QueueException
+  private function createQueueException(string $message, Throwable $throwable): QueueException
   {
     if ($throwable instanceof QueueException) {
       return $throwable;

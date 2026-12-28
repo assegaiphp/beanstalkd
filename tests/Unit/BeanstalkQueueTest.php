@@ -24,6 +24,32 @@ use Psr\Log\NullLogger;
 
 final class BeanstalkQueueTest extends TestCase
 {
+  public function testBothConnectionNamesReturnTheCachedTransport(): void
+  {
+    $connection = new FakePheanstalkClient();
+    $queue = new TestBeanstalkQueue();
+    $queue->prime('notifications', $connection);
+
+    foreach (['getConnection', 'connection'] as $method) {
+      self::assertSame($connection, (new \ReflectionMethod(BeanstalkQueue::class, $method))->invoke($queue));
+    }
+  }
+
+  public function testPublishingUsesNewAndLegacySubclassConnectionOverrides(): void
+  {
+    foreach (['getConnection', 'connection'] as $method) {
+      $connection = new FakePheanstalkClient();
+      $queue = $this->getMockBuilder(BeanstalkQueue::class)
+        ->setConstructorArgs(['notifications'])->onlyMethods([$method])->getMock();
+      $queue->expects($this->once())->method($method)->willReturn($connection);
+
+      $queue->add(new BeanstalkTestJob('notify'));
+
+      self::assertCount(1, $connection->putCalls);
+      self::assertSame('notify', json_decode($connection->putCalls[0]['data'], true)['payload']['task']);
+    }
+  }
+
   public function testConstructionDefersConnectionAndFailedAttemptsCanRetry(): void
   {
     $queue = new FailingConnectionBeanstalkQueue('notifications');

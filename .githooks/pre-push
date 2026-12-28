@@ -23,7 +23,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   php "$policy_console/tools/release-check.php" \
     --mode=consumer --purpose=current-train --format=json \
     --console-root="$policy_console" --console-ref=d66c11df1916a08b10c9006862a2d8d7bfedd96f \
-    --core-root="$policy_core" --core-ref=9a405927081cf3573faa38b9b87239c21707fae8 \
+    --core-root="$policy_core" --core-ref=1f8cb74d59b489f6de8fda2da063db8859f95332 \
     --inventory="$policy_core/meta/releases/0.11.json" \
     --modules="$policy_core/meta/framework-modules.json" \
     --manifest="$repo_root/composer.json" \
